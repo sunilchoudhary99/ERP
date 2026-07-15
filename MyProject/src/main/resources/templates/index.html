@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Professional Website</title>
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {font-family: Arial;}
+        .hero {
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+        }
+        .section-padding {
+            padding: 80px 0;
+        }
+        .footer {
+            background: #222;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        /* Navbar search input */
+        .navbar .form-inline {
+            display: flex;
+            align-items: center;
+        }
+        .navbar .form-control {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="/">MyCompany</a>
+        <div class="collapse navbar-collapse justify-content-end">
+            <div class="navbar-nav me-3">
+                <a class="nav-link text-white" href="/">Home</a>
+                <a class="nav-link text-white" href="/contact">Contact</a>
+                <a class="nav-link text-white" href="/login">Login</a>
+                <a class="nav-link text-white" href="/signup">Sign Up</a>
+            </div>
+
+            <!-- Search Form -->
+            <form class="d-flex" onsubmit="event.preventDefault(); search();">
+                <input class="form-control" type="search" id="query" placeholder="Search..." aria-label="Search">
+                <button class="btn btn-light" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>Grow Your Business With Us 🚀</h1>
+    <p>We build modern websites, apps & digital solutions</p>
+    <a href="/signup" class="btn btn-light btn-lg mt-3">Get Started</a>
+</div>
+
+<!-- About Section -->
+<section class="section-padding text-center">
+    <div class="container">
+        <h2>About Us</h2>
+        <p class="mt-3">
+            We are a professional IT company providing web development,
+            mobile app development and digital marketing services.
+        </p>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section-padding bg-light">
+    <div class="container text-center">
+        <h2>Our Services</h2>
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h4>Web Development</h4>
+                    <p>Modern & responsive websites using latest technologies.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h4>App Development</h4>
+                    <p>Android & iOS applications with great performance.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h4>Digital Marketing</h4>
+                    <p>SEO, Social Media Marketing & Branding solutions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section-padding text-center">
+    <div class="container">
+        <h2>Why Choose Us?</h2>
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <h4>✔ Fast Delivery</h4>
+            </div>
+            <div class="col-md-3">
+                <h4>✔ Secure System</h4>
+            </div>
+            <div class="col-md-3">
+                <h4>✔ 24/7 Support</h4>
+            </div>
+            <div class="col-md-3">
+                <h4>✔ Affordable Pricing</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section-padding bg-light text-center">
+    <div class="container">
+        <h2>What Our Clients Say</h2>
+        <p class="mt-4">"Amazing service and professional team!"</p>
+        <p>- Happy Client</p>
+    </div>
+</section>
+
+<!-- Search Results Section -->
+<section class="section-padding text-center">
+    <div class="container">
+        <div id="results"></div>
+    </div>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+    <p>© 2026 MyCompany | All Rights Reserved</p>
+</div>
+
+<!-- Search Script -->
+<script>
+    function search() {
+        const q = document.getElementById('query').value;
+        if(!q) return;
+        fetch(`/search?q=${q}`)
+            .then(res => res.json())
+            .then(data => {
+                const resultsDiv = document.getElementById('results');
+                resultsDiv.innerHTML = '';
+                if(data.length === 0) {
+                    resultsDiv.innerHTML = '<p>No results found.</p>';
+                }
+                data.forEach(item => {
+                    resultsDiv.innerHTML += `<div class="card p-3 mb-2 text-start">
+                    <a href="${item.url}" target="_blank"><h5>${item.title}</h5></a>
+                    <p>${item.snippet}</p>
+                </div>`;
+                });
+            });
+    }
+</script>
+
+</body>
+</html>
